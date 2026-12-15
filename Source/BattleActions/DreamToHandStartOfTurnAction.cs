@@ -20,6 +20,7 @@ using YamlDotNet.Serialization.Schemas;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 using LBoL.Base.Extensions;
+using DreamStartOfTurnMod_TopDeck.Utilities.Debugging;
 
 namespace DreamStartOfTurnMod_TopDeck.Source.BattleActions
 {
@@ -81,14 +82,16 @@ namespace DreamStartOfTurnMod_TopDeck.Source.BattleActions
                     .Where(card => card.ConfigRelativeKeywords.HasFlag(Keyword.FollowAttack))
                     .ToList();
 
-                Console.WriteLine($"\nCards in Hand:\n{string.Join(
+                var msg = $"\nCards in Hand:\n{string.Join(
                     $"{Environment.NewLine}{Environment.NewLine}",
                     Battle.HandZone.Select(card =>
                         $"{card.Name}:{Environment.NewLine}" +
                         $"- Keywords: {string.Join(", ", card.Keywords)}{Environment.NewLine}" +
                         $"- ConfigRelativeKeywords: {string.Join(", ", card.ConfigRelativeKeywords)}{Environment.NewLine}" +
                         $"- RelativeKeyword: {string.Join(", ", card.Config.RelativeKeyword)}{Environment.NewLine}" +
-                        $"- UpgradedRelativeKeyword: {string.Join(", ", card.Config.UpgradedRelativeKeyword)}"))}");
+                        $"- UpgradedRelativeKeyword: {string.Join(", ", card.Config.UpgradedRelativeKeyword)}"))}";
+
+                DebugUtilities.DoLog(msg);
 
                 var drawCardNames = FormatNames(drawCardsInHand);
                 var playOnTopNames = FormatNames(playOnTopKoishiCardsInHand);
@@ -111,8 +114,10 @@ namespace DreamStartOfTurnMod_TopDeck.Source.BattleActions
                     followUpTriggersString
                 }.Where(section => !string.IsNullOrEmpty(section));
 
-                var joinedSections = string.Concat(sections.Select((section, index) =>
-                    (index == 0 ? "" : index % 2 == 1 ? " \\ " : " \\ ") + section));
+
+
+                var joinedSections = ShowDetailedTooltipForCards.Value ? string.Concat(sections.Select((section, index) =>
+                    (index == 0 ? "" : index % 2 == 1 ? " \\ " : " \\ ") + section)) : "";
 
                 var dreamCardSelectionDescription =
                     $"Dream Phase: Select Dream Card to stack.\n{joinedSections}";

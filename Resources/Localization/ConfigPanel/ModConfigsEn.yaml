@@ -1,0 +1,13 @@
+_Plugin:
+  Name: Dream Turn Start Stack on Top
+  
+UI:
+  _Name: Tooltip UI
+  ShowDetailedTooltipForCards:
+    Name: Show Detailed Tooltip For Cards
+    Description: When on, avaliable Dream cards will be listed at the top.
+Debugging:
+  _Name: Debug
+  EnableDevLogging:
+    Name: Enable Debug Logging
+    Description: When on, Enable debug logging for troubleshooting.
